@@ -5,3 +5,24 @@ To get Dalli to use the Heroku memcache server, make sure you are using 0.10.1 o
 
     # Gemfile
     gem 'dalli'
+   
+## Sinatra
+
+You can also use Dalli with [Sinatra](http://github.com/sinatra/sinatra), via [rack-cache](http://github.com/rtomayko/rack-cache) or independently.
+
+    require 'dalli'
+    set :cache, Dalli::Client.new
+    
+    # use the settings convention to access your cache
+    settings.cache.set('color', 'blue')
+    
+Just like with Rails, Dalli will automatically pick up Heroku's MEMCACHE environment variables. However if you need to setup something specific, such as an `expires_in` option, here's how:
+
+    Dalli::Client.new(ENV['MEMCACHE_SERVERS'], 
+        :username => ENV['MEMCACHE_USERNAME'], 
+        :password => ENV['MEMCACHE_PASSWORD'], 
+        :expires_in => 300)
+
+## See also
+
+[heroku docs](http://docs.heroku.com/memcache)
