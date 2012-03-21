@@ -25,4 +25,4 @@ Just like with Rails, Dalli will automatically pick up Heroku's MEMCACHE environ
 
 ## See also
 
-[heroku docs](http://docs.heroku.com/memcache)
+[heroku docs](http://devcenter.heroku.com/articles/memcache)
