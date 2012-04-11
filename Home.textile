@@ -1,3 +1,1 @@
-### Commands:
-* Rails.cache.stats: Provide statistics
-* Rails.cache.reset_stats: Reset statistics
+Welcome to the dalli wiki!
