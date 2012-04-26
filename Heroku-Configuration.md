@@ -25,4 +25,5 @@ Just like with Rails, Dalli will automatically pick up Heroku's MEMCACHE environ
 
 ## See also
 
-[heroku docs](http://devcenter.heroku.com/articles/memcache)
+[Heroku Docs on Memcache](http://devcenter.heroku.com/articles/memcache)
+[Heroku Developer Center - Using Rack::Cache With Memcached for Static Assets in Rails 3.1+](https://devcenter.heroku.com/articles/rack-cache-memcached-static-assets-rails31)
