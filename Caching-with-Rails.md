@@ -20,7 +20,7 @@ API
 The Rails caching API is directly accessible via `Rails.cache`.  You don't need to use the Dalli API directly:
 
 ```ruby
-Rails.cache.fetch('some-data', :expires_in => 1.hour) do
+Rails.cache.fetch('some-data', expires_in: 1.hour) do
   SomeBigModel.long_query
 end
 ```
