@@ -1,7 +1,7 @@
 To get Dalli to use the Heroku memcache server, you need do nothing special in your configuration - Dalli will pick up the MEMCACHE_SERVERS environment variable and use those server(s).
 
     # config/environments/production.rb
-    config.cache_store = :dalli_store
+    config.cache_store = :mem_cache_store
 
     # Gemfile
     gem 'dalli'
