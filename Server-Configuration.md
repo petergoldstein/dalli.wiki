@@ -8,7 +8,7 @@ This argument can take one of three forms:
 
 In the last case, where a string is passed, it is simply wrapped in an Array and processing continues as if an array containing the single string was passed to the Dalli client.
 
-## Default Value
+## Nil - Default Value
 
 Note that while the servers configuration argument is required, it can take a `nil` value - indicating the default should be used.
 
