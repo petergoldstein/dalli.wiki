@@ -13,3 +13,4 @@ The name is a variant of Salvador Dali for his famous painting Persistence of Me
 
 !https://upload.wikimedia.org/wikipedia/en/d/dd/The_Persistence_of_Memory.jpg(Persistence of Memory)!
 
+"Dalli is published as a gem on Rubygems.":https://rubygems.org/gems/dalli
