@@ -1,9 +1,9 @@
 * [General Information](https://github.com/petergoldstein/dalli/wiki/Home)
     * [Requirements and Integrations](https://github.com/petergoldstein/dalli/wiki/Requirements-and-Integrations)
     * Installing memcached
-* Getting Started
-    * Basic Usage
-    * Configuring Dalli with SSL/TLS 
+* [Getting Started](https://github.com/petergoldstein/dalli/wiki/Getting-Started)
+    * Configuring Dalli with SSL/TLS
+    * Setting up a Development Environment
 * Configuring the Dalli Client
     * [Configuring Servers](https://github.com/petergoldstein/dalli/wiki/Server-Configuration)
     * [Client Options](https://github.com/petergoldstein/dalli/wiki/Dalli::Client-Options)
