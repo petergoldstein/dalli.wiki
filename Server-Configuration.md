@@ -30,7 +30,7 @@ This would be parsed into the four entry output
 
 Each of the entries in the output are then processed as individual server configurations
 
-## Individual Server Configurations
+## Individual Server Configuration Strings
 
 Configuration for an individual server can take one of three forms:
 
