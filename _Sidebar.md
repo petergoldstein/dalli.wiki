@@ -1,4 +1,4 @@
-* [General Information](https://github.com/petergoldstein/dalli/wiki/General-Information)
+* [General Information](https://github.com/petergoldstein/dalli/wiki/Home)
     * [Requirements and Integrations](https://github.com/petergoldstein/dalli/wiki/Requirements-and-Integrations)
     * Installing memcached
 * Getting Started
