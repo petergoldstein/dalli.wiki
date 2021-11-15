@@ -36,13 +36,13 @@ Please read [Caching with Rails](http://guides.rubyonrails.org/caching_with_rail
 
 Dalli can also be used to support a Rails session store.  In this implementation, only the session id is stored in the cookie sent to the user, and all of the session data set by the application is store in Memcached.  This is a less common use case, and generally is only required if the default cookie session store doesn't meet your application's needs.
 
-Custom session store configuration is typically made in a dedicated initializer, rather than i the per-environment configuration file.  The code examples below follow that format.
+Session store configuration is done either in the configuration block in the `config/application.rb` or in a dedicated initializer (e.g. `config/initializers/session_store.rb`.  The blocks below are what you would write inside the configuration block in the `config/application.rb`.  If you're defining the configuration in an initializer, you'll need to prepend the name of the class defined in `config/application.rb` (e.g. `YourApp::Application.`)
 
 There are two ways to use Dalli in a Rails session store.  The first is to use the `ActionDispatch::Session::MemCacheStore`.  An example configuration would be:
 
 ```ruby
 # Use a `ActionDispatch::Session::MemCacheStore` for session storage
-Rails.application.config.session_store = :mem_cache_store, { memcache_server: 'localhost:11211', pool_size: 10, pool_timeout: 5, expire_after: 1.day }
+config.session_store = :mem_cache_store, memcache_server: 'localhost:11211', pool_size: 10, pool_timeout: 5, expire_after: 1.day
 ```
 
 The `memcache_server` parameter is required, and must be a valid value for a `Dalli::Client` servers configuration argument.  
@@ -55,7 +55,7 @@ Alternately, if the application has configured a cache store as described above,
 
 ```ruby
 # Use a `ActionDispatch::Session::CacheStore` for session storage
-Rails.application.config.session_store = :cache_store, expire_after: 1.day
+config.session_store :cache_store, expire_after: 1.day
 ```
 
 In this case there's no need to specify any kind of Dalli configuration, as that's been done as part of the cache store configuration.
