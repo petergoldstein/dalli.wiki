@@ -42,7 +42,7 @@ There are two ways to use Dalli in a Rails session store.  The first is to use t
 
 ```ruby
 # Use a `ActionDispatch::Session::MemCacheStore` for session storage
-Rails.application.config.session_store = :mem_cache_store, memcache_server: 'localhost:11211', pool_size: 10, pool_timeout: 5, expire_after: 1.day
+Rails.application.config.session_store = :mem_cache_store, { memcache_server: 'localhost:11211', pool_size: 10, pool_timeout: 5, expire_after: 1.day }
 ```
 
 The `memcache_server` parameter is required, and must be a valid value for a `Dalli::Client` servers configuration argument.  
