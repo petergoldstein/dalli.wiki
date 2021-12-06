@@ -20,7 +20,7 @@ As an example the value `"Hello"` will be stored as the five bytes `[72, 101, 10
 
 Similarly, both the integer value `500` and the string `"500"` will be stored as a sequence of three bytes - `[53, 48, 48]`.  Note that this means that there is no way to distinguish between an integer and its corresponding string.
 
-In addition to enabling cross-compatibility with non-Ruby clients, there are certain command that can only be used with values that are stored in `raw`.  Namely the `append`, `prepend`, `incr`, and `decr` commands can only be used with raw values.  These commands require memcached to transform the stored value and, as such, memcached must be able to interpret the value as a string or an integer.  A value that is stored using Ruby language serialization is going to be, by definition, opaque to memcached.
+In addition to enabling cross-compatibility with non-Ruby clients, there are certain commands that can only be used with values that are stored in `raw`.  Namely the `append`, `prepend`, `incr`, and `decr` commands can only be used with raw values.  These commands require memcached to transform the stored value and, as such, memcached must be able to interpret the value as a string or an integer.  A value that is stored using Ruby language serialization is going to be, by definition, opaque to memcached.
 
 If you need to perform similar functionality on non-`raw` values, you will need to execute it client-side.  That is, you will need to get the value from memcached, update the value in your Ruby code, and replace the existing value with the new value.
 
@@ -39,5 +39,3 @@ Compressing values consisting of a small number of bytes is usually counterprodu
 Compression is done by the `Compressor` object for the client.  This is an object that implements the `compress` and `decompress` methods, which respectively compress a set of bytes and decompress a set of bytes.  The `Compressor` class can be customized by setting the `compressor` option on the Dalli client.
 
 The default `Compressor` for Dalli is `Dalli::Compressor` and uses Zlib DEFLATE compression.  Dalli also includes a compressor class `Dalli::zipCompressor` that uses gzip compression.  Custom compressors are very straightforward to write.
-
- 
