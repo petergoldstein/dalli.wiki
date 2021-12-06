@@ -12,3 +12,4 @@
     * [Using Dalli with Rails](https://github.com/petergoldstein/dalli/wiki/Using-Dalli-with-Rails)
     * [Using Dalli on Heroku](https://github.com/petergoldstein/dalli/wiki/Using-Dalli-on-Heroku)
     * [Understanding Serialization and Compression](https://github.com/petergoldstein/dalli/wiki/Understanding-Serialization-and-Compression)
+        * [Raw Values](https://github.com/petergoldstein/dalli/wiki/Understanding-Serialization-and-Compression#raw-values)
