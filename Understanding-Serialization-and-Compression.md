@@ -32,3 +32,12 @@ Please note that if you use a custom serializer, you need to ensure that you alw
 
 ## Compression
 
+Dalli supports compression of values stored in memcached.  This is on by default, but can be disabled for storage operations on either a per-client or per-request basis using the `compress` option.  Setting this option to false with disable compression for a storage operation.  Note that this option is ignored on retrieval operations, as the compression status of the previously stored value is recorded in the bitflags for the value.
+
+Compressing values consisting of a small number of bytes is usually counterproductive - the notionally "compressed" value may even wind up larger than the uncompressed value.  So Dalli only compresses values whose serialized size (see above) is greater than a user-configurable threshold.  This threshold can be adjusted using the Dalli client option `compression_min_size`, which has a default value of 4096 bytes (4 kB).   Values whose serialized representation byte size (or just raw number of bytes, if the `raw` option is being used) exceed this threshold will be compressed.  Values whose size is under this threshold will not be compressed.
+
+Compression is done by the `Compressor` object for the client.  This is an object that implements the `compress` and `decompress` methods, which respectively compress a set of bytes and decompress a set of bytes.  The `Compressor` class can be customized by setting the `compressor` option on the Dalli client.
+
+The default `Compressor` for Dalli is `Dalli::Compressor` and uses Zlib DEFLATE compression.  Dalli also includes a compressor class `Dalli::zipCompressor` that uses gzip compression.  Custom compressors are very straightforward to write.
+
+ 
