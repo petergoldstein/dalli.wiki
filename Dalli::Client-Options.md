@@ -8,6 +8,7 @@ In addition to the Server Configuration, described [here](https://github.com/pet
 * **value_max_bytes** (int, default 1024 * 1024) - maximum allowed size in bytes for a memcached entry.  The default value for memcached is 1 MB, but this can be adjusted with the `-I` parameter.  If the value is adjusted in memcached, the corresponding value should be specified for `value_max_bytes`.
 * **threadsafe** (bool, default true) - if true the `Dalli::Client` can be safely shared between threads.  In many use cases it makes sense to use a connection pool of `Dalli::Client` objects, in which case this should be set to false.
 * **digest_class** (class implementing hexdigest, `Digest::MD5`) - a class used to "truncate" keys that would otherwise exceed the maximum allowed key length for memcached (250) while maintaining uniqueness.  In general this option should not be specified unless MD5 cannot be used for compliance reasons.
+* **protocol** (`:binary` or `:meta`, default is `:binary`) - as of 3.2.0 users of Dalli can configure it to use the meta protocol when communicating with memcached by setting the protocol option to `:meta`
 
 ### Compression and Serialization Options
 
