@@ -12,8 +12,8 @@ A Ruby implementation is considered supported if it runs as part of Dalli's CI p
 
 The following Ruby versions are supported as of Dalli 3.x
 
- * MRI: 2.5.x, 2.6.x, 2.7.x, 3.0.x
- * JRuby: 9.2.x, 9.3.x
+ * MRI: 2.6.x, 2.7.x, 3.0.x, 3.1.x, 3.2.x
+ * JRuby: 9.3.x, 9.4.x
 
 ## Rack
 
