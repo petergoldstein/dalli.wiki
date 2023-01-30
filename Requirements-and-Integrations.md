@@ -1,8 +1,12 @@
 ## Memcached
 
-Dalli is based on memcached's binary protocol, introduced in version 1.4.0 of memcached.  Dalli should work with any version of memcached that supports the binary protocol, which as of time of writing includes the 1.4.x, 1.5.x, and 1.6.x versions of memcached.
+By default Dalli uses memcached's binary protocol, introduced in version 1.4.0 of memcached.  Dalli works with any version of memcached that supports the binary protocol, which currently includes the 1.4.x, 1.5.x, and 1.6.x versions of memcached.
 
-That said, the 1.4.x versions are very old at this point.  The first 1.4.x release was in July 2009, and the last was in July 2017.  We recommend that you use a more recent version of memcached - one from the 1.5.x or 1.6.x set.  Because of Github action limitations, these are the only versions we currently test as part of CI.
+While the binary protocol is deprecated going forward, there is no current information on when it will be removed from memcached.  Removal of the protocol would merit at least a minor version update of memcached, so Dalli can be expected to work correctly with future 1.6.x patch versions of memcached.
+
+In Dalli 3.2 support was added for memcached's meta protocol.  This protocol, an evolution of the older ASCII protocol, is the planned go-forward protocol for memcached.  It supported all required functions as of memcached 1.6.13, and Dalli is compatible with memcached's meta protocol for memcached 1.6.13 and later 1.6.x patch versions.
+
+That said, the 1.4.x versions are very old at this point.  The first 1.4.x release was in July 2009, and the last was in July 2017.  We recommend that you use a more recent version of memcached - one from the 1.5.x or 1.6.x set.  Because of GitHub action limitations, these are the only versions we currently test as part of CI.
 
 Dalli works with Elasticache and other hosted memcached instances.
 
