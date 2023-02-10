@@ -20,7 +20,7 @@ When using the CacheStore session store, it's recommended that it be configured 
 
 Note that other `Dalli::Client` options are not forwarded to the instance that rails creates. To learn about the available options see the `ActiveSupport::Cache::MemCacheStore` [guide](https://edgeapi.rubyonrails.org/classes/ActiveSupport/Cache/MemCacheStore.html).
 
-⚠️ Using a `Dalli::Client` instance to initialize `MemCacheStore` is `Deprecated`, the cause is an [issue](https://github.com/rails/rails/issues/47323) with key truncation. ⚠️ 
+⚠️ Using a `Dalli::Client` instance to initialize `MemCacheStore` is `Deprecated`, cause is an [issue](https://github.com/rails/rails/issues/47323) with key truncation. ⚠️ 
 
 ### Caching API
 
