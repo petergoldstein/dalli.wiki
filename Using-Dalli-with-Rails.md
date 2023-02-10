@@ -16,9 +16,11 @@ config.cache_store = :mem_cache_store, 'localhost:11211', 'abc.example.com:11211
 config.action_controller.perform_caching = true
 ```
 
-When using the CacheStore session store, it's recommended that it be configured with a connection pool.  This requires that the application include `connection_pool` in its Gemfile, and that one of either the `pool_size` or `pool_timeout` options is specified in the configuration.  
+When using the CacheStore session store, it's recommended that it be configured with a connection pool.  This requires that the application include `connection_pool` in its Gemfile, and that one of the two options in `pool: { size:, timeout: }` is specified in the configuration.  
 
-Note that other `Dalli::Client` options can be included in the (optional) parameters hash in the cache store configuration.  Please see the `Dalli::Client` documentation for details.
+Note that other `Dalli::Client` options are not forwarded to the instance that rails creates. To learn about the available options see the `ActiveSupport::Cache::MemCacheStore` [guide](https://edgeapi.rubyonrails.org/classes/ActiveSupport/Cache/MemCacheStore.html).
+
+⚠️ Using a `Dalli::Client` instance to initialize a `MemCacheStore` is `Deprecated` because of an [issue](https://github.com/rails/rails/issues/47323) with key truncation. ⚠️ 
 
 ### Caching API
 
