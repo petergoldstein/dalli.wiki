@@ -38,6 +38,8 @@ Please read [Caching with Rails](http://guides.rubyonrails.org/caching_with_rail
 
 Dalli can also be used to support a Rails session store.  In this implementation, only the session id is stored in the cookie sent to the user, and all of the session data set by the application is store in Memcached.  This is a less common use case, and generally is only required if the default cookie session store doesn't meet your application's needs.
 
+Please note that when using the Session Store you will need to include the `connection_pool` gem in your application's Gemfile.  The `connection_pool` gem is not required to use Dalli in general, but is explicitly used by `Rack::Session::Dalli`.
+
 Session store configuration is done either in the configuration block in the `config/application.rb` or in a dedicated initializer (e.g. `config/initializers/session_store.rb`.  The blocks below are what you would write inside the configuration block in the `config/application.rb`.  If you're defining the configuration in an initializer, you'll need to prepend the name of the class defined in `config/application.rb` (e.g. `YourApp::Application.`)
 
 There are two ways to use Dalli in a Rails session store.  The first is to use the `ActionDispatch::Session::MemCacheStore`.  An example configuration would be:
