@@ -51,7 +51,7 @@ config.session_store :mem_cache_store, memcache_server: 'localhost:11211', pool_
 
 The `memcache_server` parameter is required, and must be a valid value for a `Dalli::Client` servers configuration argument.  
 
-When using the MemCacheStore session store, it's recommended that it be configured with a connection pool.  This requires that the application include `connection_pool` in its Gemfile, and that one of either the `pool_size` or `pool_timeout` options is specified in the configuration.  
+When using the MemCacheStore session store, using a connection pool is required. One of either the `pool_size` or `pool_timeout` options must be specified in the configuration.  
 
 Finally, the `expire_after` parameter controls session lifetime. 
 
