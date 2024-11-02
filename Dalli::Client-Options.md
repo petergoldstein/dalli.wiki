@@ -30,6 +30,7 @@ In addition to the Server Configuration, described [here](https://github.com/pet
 * **sndbuf** (int, default nil) - if not nil sets the SO_RCVBUF for the TCP socket to the value in bytes.  Otherwise the SO_SNDBUF value is left as the operating system default. 
 * **rcvbuf** (int, default nil) - if not nil sets the SO_RCVBUF for the TCP socket to the value in bytes.  Otherwise the SO_SNDBUF value is left as the operating system default.
 * **ssl_context** (instance of OpenSSL::SSL::SSLContext, default nil) - if not nil, Dalli will attempt to use the specified SSLContext object to create SSL/TLS connections to the memcached servers.
+* **socket_timeout** (int, default 1) - timeout for socket operations. For pipelined operations like `get_multi` and `get_multi_cas`, this is the timeout for the whole operation and not a single socket read.
 
 ### SASL Authentication Options
 * **username** (string, default nil) - the username for SASL authentication.  If not nil, then Dalli will attempt to authenticate with SASL to the memcached server.  May also be specified on a per-server basis using the URI form of the server configuration.
