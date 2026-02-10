@@ -1,6 +1,6 @@
 To get started with Dalli, you will need to:
 
-1. Ensure you have **Ruby 3.2+** installed
+1. Ensure you have **Ruby 3.3+** installed
 2. Ensure you have **memcached 1.6+** installed and running
 3. Run `gem install dalli` to install Dalli from Rubygems
 

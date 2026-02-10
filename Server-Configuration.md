@@ -44,3 +44,8 @@ Configuration for an individual server can take one of two forms:
     * Examples:
         * `'/var/run/memcached/socket'`
         * `'/tmp/xyz:3'`
+* A URI with a `memcached` scheme. This form is primarily useful for compatibility with hosted memcached services that provide connection strings as URIs.
+    * Examples:
+        * `'memcached://127.0.0.1'`
+        * `'memcached://cache.example.com:12345'`
+    * Note: Dalli 5.0 removed SASL authentication. Any username/password embedded in the URI will be ignored with a warning.

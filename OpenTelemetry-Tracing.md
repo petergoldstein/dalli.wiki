@@ -82,11 +82,7 @@ Dalli::Client.new('localhost:11211', otel_peer_service: 'session-cache')
 
 ## Error Handling
 
-When an exception occurs during a traced operation, Dalli:
-
-1. Records the exception on the span via `record_exception`
-2. Sets the span status to error with the exception message
-3. Re-raises the exception to the caller
+When an exception occurs during a traced operation, OpenTelemetry's `in_span` method automatically records the exception on the span and sets the span status to error. The exception is then re-raised to the caller.
 
 ## Checking if Tracing is Active
 

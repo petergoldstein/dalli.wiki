@@ -8,12 +8,13 @@ Dalli works with Elasticache, MemCachier, and other hosted memcached services, a
 
 ## Ruby
 
-Dalli 5.0 requires **Ruby 3.2+**.
+Dalli 5.0 requires **Ruby 3.3+**.
 
 A Ruby implementation is considered supported if it runs as part of Dalli's CI process. The following Ruby versions are currently tested:
 
-* MRI: 3.2.x, 3.3.x, 3.4.x
-* JRuby: 9.4.x
+* MRI: 3.3.x, 3.4.x, 4.0.x
+* JRuby: 10.x
+* TruffleRuby
 
 ## Rack
 
